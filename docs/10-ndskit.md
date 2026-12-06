@@ -59,7 +59,18 @@ Wings, each checked here as above before it was taken:
 | `ad61a11` | a thread switch takes the rest of the CPU's quantum: the other CPU runs before the woken thread (the fourth game's frame start read the ARM7's VBlank count before the ARM7 had stored it, and ran at 60 frames a second instead of 30) | the build, 81 587 vectors with no failure, recompiled and interpreted; 74 bytes at frame 464, as before; the route into the first room to frame 3 644 |
 | `234b110` | the README with its fourth game: pc-finalfantasy12revenantwings in the ports table, the thread switch's rule, its checks and gaps | a README only: nothing to build |
 
-The submodule is at `234b110`.
+## From ndskit's issue #1
+
+A report from Linux (Mesa, radeonsi): the window black while the game ran,
+its sound and input fine, F12's picture right. Checked here before it was
+taken:
+
+| Commit | What | Here |
+|---|---|---|
+| `cf1915e` | the window's words read with nearest filters: the compositor's texture of the 2D engines' words (GL_RG32UI) kept the default filters, linear ones, which leave an integer texture incomplete; Mesa reads it as 0 and the window stayed black on Linux, NVIDIA's driver read it all the same | recompiled anew; the window on Mesa's llvmpipe (on Windows, Linux's driver): black at frame 700 before, the menu after; at frames 600 and 1 200 the same pixels lit as on NVIDIA, 7 946 apart in the title's 3D at the top (the F12 picture, composed on the CPU, apart there too) |
+| `0be1a70` | the README with the window on Mesa: the four ports' windows on llvmpipe in the picture's checks | a README only: nothing to build |
+
+The submodule is at `0be1a70`.
 
 ## Session 1
 
