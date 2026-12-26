@@ -70,7 +70,17 @@ taken:
 | `cf1915e` | the window's words read with nearest filters: the compositor's texture of the 2D engines' words (GL_RG32UI) kept the default filters, linear ones, which leave an integer texture incomplete; Mesa reads it as 0 and the window stayed black on Linux, NVIDIA's driver read it all the same | recompiled anew; the window on Mesa's llvmpipe (on Windows, Linux's driver): black at frame 700 before, the menu after; at frames 600 and 1 200 the same pixels lit as on NVIDIA, 7 946 apart in the title's 3D at the top (the F12 picture, composed on the CPU, apart there too) |
 | `0be1a70` | the README with the window on Mesa: the four ports' windows on llvmpipe in the picture's checks | a README only: nothing to build |
 
-The submodule is at `0be1a70`.
+## From ndskit's pull request #2
+
+By danielsan901998, found in Revenant Wings: a summoning gate drawn as a
+flat blue panel, its relief hidden. Checked here before it was taken:
+
+| Commit | What | Here |
+|---|---|---|
+| `91dea31` | the opaque core of translucent polygons: a polygon of alpha 31 with a translucent texture is drawn twice, its pixels of alpha 31 first, opaque and with their depth, then the others blended; it was one blended draw with no depth, and what came after painted over it | recompiled anew; the route into the first room, 122 pictures to frame 3 660: the same as before the change, no such polygon drawn in them |
+| `3d7135b` | the same with POLYGON_ATTR bit 11 set: `91dea31` left those polygons without their core; as melonDS, the two draws whatever the bit says | a test of the renderer alone, on NVIDIA and on Mesa's llvmpipe: the core missing with `91dea31`, right with this; no difference from `91dea31` in the same pictures |
+
+The submodule is at `3d7135b`.
 
 ## Session 1
 
